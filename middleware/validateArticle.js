@@ -1,3 +1,4 @@
+
 const Joi = require('joi');
 
 const articleSchema = Joi.object({
@@ -8,19 +9,32 @@ const articleSchema = Joi.object({
 });
 
 const validateArticle = (req, res, next) => {
-    const { error, value } = articleSchema.validate(req.body, {
-        abortEarly: false,
-        stripUnknown: true
-    });
+    try {
+        // Convert tags from JSON text into an array
+        if (typeof req.body.tags === 'string') {
+            req.body.tags = JSON.parse(req.body.tags);
+        }
 
-    if (error) {
+        const { error, value } = articleSchema.validate(req.body, {
+            abortEarly: false,
+            stripUnknown: true
+        });
+
+        if (error) {
+            return res.status(400).json({
+                message: 'Validation failed',
+                errors: error.details.map(item => item.message)
+            });
+        }
+
+        req.body = value;
+        next();
+
+    } catch (error) {
         return res.status(400).json({
-            message: 'Validation failed',
-            errors: error.details.map(item => item.message)
+            message: 'Tags must be a valid JSON array.'
         });
     }
-    req.body = value;
-    next();
 };
 
 module.exports = validateArticle;

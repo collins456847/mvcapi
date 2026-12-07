@@ -1,10 +1,18 @@
+
 const mongoose = require('mongoose');
 const bcrypt = require('bcryptjs');
 
 const userSchema = new mongoose.Schema({
     name: { type: String, required: true, trim: true },
     email: { type: String, required: true, unique: true, lowercase: true, trim: true },
-    password: { type: String, required: true, minlength: 8, select: false }
+    password: { type: String, required: true, minlength: 8, select: false },
+
+    // Profile picture
+    avatar: {
+        url: { type: String, default: null },
+        publicId: { type: String, default: null }
+    }
+
 }, { timestamps: true });
 
 // Hash the password before saving a new user or a changed password.
