@@ -16,8 +16,7 @@ app.use((req, res, next) => {
     next();
 });
 
-app.get('/', (req, res) => {
-    res.status(200).send('DEBUG SERVER: Correct server.js is running!');
+res.status(200).send('Welcome to the authenticated Blog API');
 });
 
 app.use('/auth', authRoutes);
@@ -28,8 +27,7 @@ app.use(errorHandler);
 
 mongoose.connect(config.MONGO_URI)
     .then(() => {
-        console.log('DEBUG SERVER: MongoDB connected successfully');
-
+        console.log('MongoDB connected successfully');
         const PORT = process.env.PORT || config.PORT;
 
         app.listen(PORT, '0.0.0.0', () => {
