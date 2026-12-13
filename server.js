@@ -16,7 +16,7 @@ app.use((req, res, next) => {
     next();
 });
 
-res.status(200).send('Welcome to the Authenticated Blog API');
+res.status(200).send('Welcome to the authenticated Blog API');
 });
 
 app.use('/auth', authRoutes);
