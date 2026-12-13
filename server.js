@@ -1,4 +1,3 @@
-
 const config = require('./config/env');
 const express = require('express');
 const mongoose = require('mongoose');
@@ -12,26 +11,32 @@ app.use(express.json());
 
 // Log every incoming request.
 app.use((req, res, next) => {
-    console.log('DEBUG SERVER: Incoming request:', req.method, req.originalUrl);
+    console.log('Incoming request:', req.method, req.originalUrl);
     next();
 });
 
-res.status(200).send('Welcome to the authenticated Blog API');
+// API welcome route.
+app.get('/', (req, res) => {
+    res.status(200).send('Welcome to the authenticated Blog API');
 });
 
+// API routes.
 app.use('/auth', authRoutes);
 app.use('/api/articles', articleRoutes);
 
+// Error handling.
 app.use(notFound);
 app.use(errorHandler);
 
+// Connect to MongoDB and start the server.
 mongoose.connect(config.MONGO_URI)
     .then(() => {
         console.log('MongoDB connected successfully');
+
         const PORT = process.env.PORT || config.PORT;
 
         app.listen(PORT, '0.0.0.0', () => {
-            console.log(`DEBUG SERVER: Running on port ${PORT}`);
+            console.log(`Server running on port ${PORT}`);
         });
     })
     .catch((error) => {
